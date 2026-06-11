@@ -2,9 +2,10 @@ import anthropic
 import requests
 from datetime import datetime
 
-IFTTT_KEY = cWvLnV5odT1Qoat-WWVMTH
+IFTTT_KEY = "cWvLnV5odT1Qoat-WWVMTH"
 IFTTT_EVENT = "post_tweet"
-ANTHROPIC_API_KEY = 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
+ANTHROPIC_API_KEY = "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"
+
 
 SLOTS = [
     {"time": "07:30", "label": "Sabah",        "topic": "Motivasyon / Günlük hedef"},
