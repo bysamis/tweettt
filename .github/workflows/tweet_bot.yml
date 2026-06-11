@@ -1,0 +1,33 @@
+name: Tweet Bot
+
+on:
+  schedule:
+    - cron: '30 4 * * *'   # 07:30 Türkiye (UTC+3)
+    - cron: '0 6 * * *'    # 09:00 Türkiye
+    - cron: '30 8 * * *'   # 11:30 Türkiye
+    - cron: '0 10 * * *'   # 13:00 Türkiye
+    - cron: '30 12 * * *'  # 15:30 Türkiye
+    - cron: '30 14 * * *'  # 17:30 Türkiye
+    - cron: '0 17 * * *'   # 20:00 Türkiye
+    - cron: '0 19 * * *'   # 22:00 Türkiye
+  workflow_dispatch:        # Elle de çalıştırılabilir
+
+jobs:
+  tweet:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Repo'yu indir
+        uses: actions/checkout@v4
+
+      - name: Python kur
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Kütüphaneleri yükle
+        run: pip install anthropic requests
+
+      - name: Tweet at
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python tweet_bot.py
